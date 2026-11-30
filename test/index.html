@@ -6548,17 +6548,17 @@ tr.neg td.num { color: #8A2F2F; }
     html += '<article class="card kpi"><p class="label">Cost per enquiry</p><p class="value">' + money(Math.round(mk.cpl)) + '</p><p class="sub">Spend \u00f7 enquiries</p></article>';
     html += '<article class="card kpi"><p class="label">Website sessions</p><p class="value">' + commify(mk.sessions) + '</p><p class="sub">' + esc(mk.month) + '</p></article>';
     html += '</div>';
-    html += (data.marketing_enquiries_html || "");
-    html += '<article class="card" style="margin-bottom:20px"><div class="card-head"><h2>By channel</h2><span class="hint">' + esc(mk.month) + '</span></div><div class="table-wrap"><table class="source-table"><thead><tr><th>Channel</th><th class="num">Enquiries</th><th class="num">Qualified</th><th class="num">Spend</th><th class="num">Cost per enquiry</th><th class="num">Sessions</th></tr></thead><tbody>';
-    (mk.channels || []).forEach(function (r) { html += '<tr><td>' + esc(r.name) + '</td><td class="num">' + r.leads + '</td><td class="num">' + r.qualified + '</td><td class="num">' + money(r.spend) + '</td><td class="num">' + money(Math.round(r.spend / Math.max(r.leads, 1))) + '</td><td class="num">' + commify(r.sessions) + '</td></tr>'; });
-    html += '</tbody></table></div></article>';
-    html += (data.marketing_ga_html || "");
     html += '<article class="card" style="margin-bottom:20px"><div class="card-head"><h2>Enquiries per month</h2><span class="hint">January to 18 August 2026 · August is month to date</span></div><div class="chart-wrap">' + enquiryTrendChart((function () {
       var rows = [{ label: "Jan", count: 52 }];
       (mk.months || []).forEach(function (m) { rows.push({ label: m.label, count: m.leads }); });
       rows.push({ label: "Aug*", count: 36 });
       return rows;
     })()) + '</div></article>';
+    html += (data.marketing_enquiries_html || "");
+    html += '<article class="card" style="margin-bottom:20px"><div class="card-head"><h2>By channel</h2><span class="hint">' + esc(mk.month) + '</span></div><div class="table-wrap"><table class="source-table"><thead><tr><th>Channel</th><th class="num">Enquiries</th><th class="num">Qualified</th><th class="num">Spend</th><th class="num">Cost per enquiry</th><th class="num">Sessions</th></tr></thead><tbody>';
+    (mk.channels || []).forEach(function (r) { html += '<tr><td>' + esc(r.name) + '</td><td class="num">' + r.leads + '</td><td class="num">' + r.qualified + '</td><td class="num">' + money(r.spend) + '</td><td class="num">' + money(Math.round(r.spend / Math.max(r.leads, 1))) + '</td><td class="num">' + commify(r.sessions) + '</td></tr>'; });
+    html += '</tbody></table></div></article>';
+    html += (data.marketing_ga_html || "");
     html += '</section>';
     return html;
   }
