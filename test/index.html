@@ -2439,11 +2439,13 @@ tr.neg td.num { color: #8A2F2F; }
 .ag-job-added{margin-top:3px;font-size:0.75rem;color:var(--muted);font-weight:550;line-height:1.3}
 .ag-attn-board .action-row{flex-wrap:nowrap}
 .ag-attn-decide{display:inline-flex;flex:0 0 auto;align-self:center;margin-left:auto;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:#fff}
-.ag-attn-choice{appearance:none;border:0;background:transparent;padding:5px 9px;font-weight:650;font-size:0.72rem;line-height:1.2;color:var(--navy);cursor:pointer;white-space:nowrap}
+.ag-attn-choice{appearance:none;border:0;background:transparent;padding:4px 6px;font-weight:650;font-size:0.62rem;line-height:1.2;color:var(--navy);cursor:pointer;white-space:nowrap}
 .ag-attn-choice + .ag-attn-choice{border-left:1px solid var(--line)}
 .ag-attn-choice.is-approve{background:#16A34A;color:#fff}
 .ag-attn-choice.is-reject{background:#B42318;color:#fff}
-.ag-attn-choice.is-hold{background:#E59E2D;color:#5A3A00}
+.ag-attn-choice.is-working{background:#2563EB;color:#fff}
+.ag-attn-choice.is-cancel{background:#3F4B59;color:#fff}
+.ag-attn-choice.is-done{background:#0F766E;color:#fff}
 @media (max-width:1100px){.ag-attn-board .action-row{flex-wrap:wrap}.ag-attn-decide{margin-left:0}}
 
 .section.is-visible{padding-bottom:70vh}
@@ -3550,9 +3552,11 @@ tr.neg td.num { color: #8A2F2F; }
       + (note ? '<div class="action-note">' + e(note) + "</div>" : "")
       + "</div>"
       + '<div class="ag-attn-decide" role="group" aria-label="Decision">'
-      + '<button type="button" class="ag-attn-choice" data-attn-choice="approve" aria-pressed="false">Approve</button>'
+      + '<button type="button" class="ag-attn-choice" data-attn-choice="approve" aria-pressed="false">Confirm/Approve</button>'
       + '<button type="button" class="ag-attn-choice" data-attn-choice="reject" aria-pressed="false">Don\u0027t approve</button>'
-      + '<button type="button" class="ag-attn-choice" data-attn-choice="hold" aria-pressed="false">Put on hold</button>'
+      + '<button type="button" class="ag-attn-choice" data-attn-choice="working" aria-pressed="false">Working on</button>'
+      + '<button type="button" class="ag-attn-choice" data-attn-choice="cancel" aria-pressed="false">Cancel</button>'
+      + '<button type="button" class="ag-attn-choice" data-attn-choice="done" aria-pressed="false">✓ Done</button>'
       + '</div>'
       + "</div>";
   }
@@ -7311,11 +7315,12 @@ tr.neg td.num { color: #8A2F2F; }
     if (!wrap) return;
     var buttons = wrap.querySelectorAll("[data-attn-choice]");
     for (var i = 0; i < buttons.length; i++) {
-      buttons[i].classList.remove("is-approve", "is-reject", "is-hold");
+      buttons[i].classList.remove("is-approve", "is-reject", "is-hold", "is-working", "is-cancel", "is-done");
       buttons[i].setAttribute("aria-pressed", "false");
     }
     var v = btn.getAttribute("data-attn-choice");
-    btn.classList.add(v === "approve" ? "is-approve" : v === "reject" ? "is-reject" : "is-hold");
+    var cls = { approve: "is-approve", reject: "is-reject", working: "is-working", cancel: "is-cancel", done: "is-done" };
+    btn.classList.add(cls[v] || "is-cancel");
     btn.setAttribute("aria-pressed", "true");
     var row = btn.closest(".action-row");
     if (row) row.setAttribute("data-attn-decision", v);
