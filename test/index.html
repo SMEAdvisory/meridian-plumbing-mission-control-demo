@@ -2437,16 +2437,24 @@ tr.neg td.num { color: #8A2F2F; }
 #agents .ag-attn-bot .ag-bot-grok.ag-grok-prompt{border-radius:999px 0 0 999px}
 #agents .ag-attn-bot .ag-bot-slack{border-left:0;border-radius:0 999px 999px 0}
 .ag-job-added{margin-top:3px;font-size:0.75rem;color:var(--muted);font-weight:550;line-height:1.3}
-.ag-attn-board .action-row{flex-wrap:nowrap}
-.ag-attn-decide{display:inline-flex;flex:0 0 auto;align-self:center;margin-left:auto;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:#fff}
-.ag-attn-choice{appearance:none;border:0;background:transparent;padding:4px 6px;font-weight:650;font-size:0.62rem;line-height:1.2;color:var(--navy);cursor:pointer;white-space:nowrap}
-.ag-attn-choice + .ag-attn-choice{border-left:1px solid var(--line)}
-.ag-attn-choice.is-approve{background:#16A34A;color:#fff}
-.ag-attn-choice.is-reject{background:#B42318;color:#fff}
-.ag-attn-choice.is-working{background:#2563EB;color:#fff}
-.ag-attn-choice.is-cancel{background:#3F4B59;color:#fff}
-.ag-attn-choice.is-done{background:#0F766E;color:#fff}
-@media (max-width:1100px){.ag-attn-board .action-row{flex-wrap:wrap}.ag-attn-decide{margin-left:0}}
+.ag-attn-board .action-row{align-items:flex-start}
+.ag-attn-topline{display:flex;flex-wrap:wrap;align-items:flex-start;column-gap:20px;row-gap:8px;margin:0 0 6px}
+.ag-attn-topline .ag-attn-bots{margin:0;flex:0 1 auto}
+.ag-attn-decide{display:flex;flex-direction:column;align-items:flex-start;gap:4px;flex:0 1 auto;margin:0;border:0;background:transparent;overflow:visible;align-self:flex-start}
+.ag-attn-decide-label{font-size:11px;line-height:1.2;text-transform:uppercase;letter-spacing:0.05em;font-weight:700;color:var(--muted);white-space:nowrap}
+.ag-attn-decide-btns{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px}
+.ag-attn-choice{appearance:none;border:1px solid var(--line);border-radius:999px;background:#fff;padding:5px 11px;font-weight:650;font-size:12px;line-height:1.2;color:var(--navy);cursor:pointer;white-space:nowrap}
+.ag-attn-choice:hover{background:#E8F0FA;border-color:#1B4F8A}
+.ag-attn-choice.is-approve{background:#16A34A;color:#fff;border-color:#16A34A}
+.ag-attn-choice.is-approve:hover{background:#15803D;border-color:#15803D}
+.ag-attn-choice.is-reject{background:#B42318;color:#fff;border-color:#B42318}
+.ag-attn-choice.is-reject:hover{background:#9F1C14;border-color:#9F1C14}
+.ag-attn-choice.is-working{background:#2563EB;color:#fff;border-color:#2563EB}
+.ag-attn-choice.is-working:hover{background:#1D4ED8;border-color:#1D4ED8}
+.ag-attn-choice.is-cancel{background:#3F4B59;color:#fff;border-color:#3F4B59}
+.ag-attn-choice.is-cancel:hover{background:#323A46;border-color:#323A46}
+.ag-attn-choice.is-done{background:#0F766E;color:#fff;border-color:#0F766E}
+.ag-attn-choice.is-done:hover{background:#0C5F58;border-color:#0C5F58}
 
 .section.is-visible{padding-bottom:70vh}
 </style>
@@ -3546,18 +3554,21 @@ tr.neg td.num { color: #8A2F2F; }
       + '<span class="action-tag ' + cls + '">' + tag + "</span>"
       + groupTagHtml(group)
       + '<div class="action-body">'
+      + '<div class="ag-attn-topline">'
       + attentionBotsHtml(it, bots)
-      + '<div class="action-title">' + e(it.text) + "</div>"
-      + (it.detail ? '<div class="action-desc">' + e(it.detail) + "</div>" : "")
-      + (note ? '<div class="action-note">' + e(note) + "</div>" : "")
-      + "</div>"
-      + '<div class="ag-attn-decide" role="group" aria-label="Decision">'
+      + '<div class="ag-attn-decide" role="group" aria-label="Take action">'
+      + '<div class="ag-attn-decide-label">Take action</div>'
+      + '<div class="ag-attn-decide-btns">'
       + '<button type="button" class="ag-attn-choice" data-attn-choice="approve" aria-pressed="false">Confirm/Approve</button>'
       + '<button type="button" class="ag-attn-choice" data-attn-choice="reject" aria-pressed="false">Don\u0027t approve</button>'
       + '<button type="button" class="ag-attn-choice" data-attn-choice="working" aria-pressed="false">Working on</button>'
       + '<button type="button" class="ag-attn-choice" data-attn-choice="cancel" aria-pressed="false">Cancel</button>'
-      + '<button type="button" class="ag-attn-choice" data-attn-choice="done" aria-pressed="false">✓ Done</button>'
-      + '</div>'
+      + '<button type="button" class="ag-attn-choice" data-attn-choice="done" aria-pressed="false">\u2713 Done</button>'
+      + '</div></div></div>'
+      + '<div class="action-title">' + e(it.text) + "</div>"
+      + (it.detail ? '<div class="action-desc">' + e(it.detail) + "</div>" : "")
+      + (note ? '<div class="action-note">' + e(note) + "</div>" : "")
+      + "</div>" 
       + "</div>";
   }
 
