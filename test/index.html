@@ -740,6 +740,14 @@ h2 {
 .ga-eng-tile .label{margin:0 0 6px !important;font-size:11px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:var(--muted)}
 .ga-eng-tile .value{margin:0 0 4px !important;font-size:1.6rem;font-weight:750;letter-spacing:-.03em;color:var(--navy);line-height:1.1}
 .ga-eng-tile .sub{margin:0 !important;font-size:12.5px;color:var(--muted)}
+.adspend-chart{display:block;width:100%;height:auto}
+.adspend-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0 0;padding:14px 0 0;border-top:1px solid var(--line)}
+@media (max-width:720px){.adspend-summary{grid-template-columns:1fr}}
+.adspend-summary .tile{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#fff}
+.adspend-summary .label{margin:0 0 4px !important;font-size:11px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:var(--muted)}
+.adspend-summary .value{margin:0 0 2px !important;font-size:1.35rem;font-weight:750;letter-spacing:-.03em;color:var(--navy);line-height:1.1}
+.adspend-summary .sub{margin:0 !important;font-size:12.5px;color:var(--muted)}
+.adspend-note{margin:10px 0 0 !important;font-size:12.5px;color:var(--muted);line-height:1.45}
 .enq-trend{display:block;width:100%;height:auto}.chart { display: block; width: 100%; height: auto; max-width: 100%; }
 .chart.stacked { height: 16px; border-radius: 8px; overflow: hidden; }
 .legend {
@@ -6538,6 +6546,39 @@ tr.neg td.num { color: #8A2F2F; }
       parts.push('</svg>');
       return parts.join("");
     }
+    function adSpendChart(rows) {
+      if (!rows || !rows.length) return "";
+      var maxC = 1400;
+      rows.forEach(function (d) {
+        if (d.google > maxC) maxC = d.google;
+        if (d.facebook > maxC) maxC = d.facebook;
+      });
+      var w = 1000, h = 220, left = 52, right = 20, top = 28, bottom = 36;
+      var innerW = w - left - right, innerH = h - top - bottom;
+      var n = rows.length;
+      var slot = innerW / n;
+      var barW = 9, gap = 5;
+      function yAt(c) { return top + innerH * (1 - c / maxC); }
+      function fmt(n) { return Number(n).toLocaleString("en-AU"); }
+      var parts = ['<svg class="chart adspend-chart" viewBox="0 0 1000 220" width="100%" role="img" aria-label="Ad spend on Google Ads and Facebook ads, January to 18 August 2026. August is month to date.">'];
+      [0, 400, 800, 1200].forEach(function (t) {
+        var y = yAt(t);
+        parts.push('<line x1="' + left + '" y1="' + y.toFixed(1) + '" x2="' + (w - right) + '" y2="' + y.toFixed(1) + '" stroke="#E6EAEF" stroke-width="1"/>');
+        parts.push('<text x="' + (left - 8) + '" y="' + (y + 4).toFixed(1) + '" text-anchor="end" font-size="11" fill="#8A94A0">' + fmt(t) + '</text>');
+      });
+      rows.forEach(function (d, i) {
+        var cx = left + slot * (i + 0.5);
+        var gx = cx - gap / 2 - barW;
+        var fx = cx + gap / 2;
+        var gy = yAt(d.google), fy = yAt(d.facebook);
+        var base = top + innerH;
+        parts.push('<rect x="' + gx.toFixed(1) + '" y="' + gy.toFixed(1) + '" width="' + barW + '" height="' + Math.max(0, base - gy).toFixed(1) + '" rx="4" fill="#3B5BDB"><title>' + esc(d.label) + ' Google Ads: A$' + fmt(d.google) + '</title></rect>');
+        parts.push('<rect x="' + fx.toFixed(1) + '" y="' + fy.toFixed(1) + '" width="' + barW + '" height="' + Math.max(0, base - fy).toFixed(1) + '" rx="4" fill="#0D9488"><title>' + esc(d.label) + ' Facebook ads: A$' + fmt(d.facebook) + '</title></rect>');
+        parts.push('<text x="' + cx.toFixed(1) + '" y="' + (h - 14) + '" text-anchor="middle" font-size="13" fill="#5B6773">' + esc(d.label) + '</text>');
+      });
+      parts.push('</svg>');
+      return parts.join("");
+    }
     var mk = data.marketing || {}, c = data.contacts || {}, emails = data.emails || {};
     var html = '<section class="section" id="marketing">' + headHtml("Marketing", iso);
     html += '<p class="desc">Enquiries, ad spend and website traffic by channel, ' + esc(mk.month || "") + '.</p>';
@@ -6559,6 +6600,25 @@ tr.neg td.num { color: #8A2F2F; }
     (mk.channels || []).forEach(function (r) { html += '<tr><td>' + esc(r.name) + '</td><td class="num">' + r.leads + '</td><td class="num">' + r.qualified + '</td><td class="num">' + money(r.spend) + '</td><td class="num">' + money(Math.round(r.spend / Math.max(r.leads, 1))) + '</td><td class="num">' + commify(r.sessions) + '</td></tr>'; });
     html += '</tbody></table></div></article>';
     html += (data.marketing_ga_html || "");
+    html += '<article class="card" style="margin-bottom:20px"><div class="card-head"><h2>Ad spend</h2><span class="hint">January to 18 August 2026 · August is month to date</span></div>';
+    html += '<div class="ga-legend"><span><i style="background:#3B5BDB"></i>Google Ads</span><span><i style="background:#0D9488"></i>Facebook ads</span></div>';
+    html += '<div class="chart-wrap">' + adSpendChart([
+      { label: "Jan", google: 522, facebook: 768 },
+      { label: "Feb", google: 530, facebook: 785 },
+      { label: "Mar", google: 528, facebook: 762 },
+      { label: "Apr", google: 517, facebook: 788 },
+      { label: "May", google: 657, facebook: 918 },
+      { label: "Jun", google: 747, facebook: 1078 },
+      { label: "Jul", google: 840, facebook: 1247 },
+      { label: "Aug*", google: 488, facebook: 724 }
+    ]) + '</div>';
+    html += '<div class="adspend-summary">';
+    html += '<div class="tile"><p class="label">Google Ads</p><p class="value">A$4,829</p><p class="sub">41% of paid ads, Jan to 18 Aug</p></div>';
+    html += '<div class="tile"><p class="label">Facebook ads</p><p class="value">A$7,070</p><p class="sub">59% of paid ads, Jan to 18 Aug</p></div>';
+    html += '<div class="tile"><p class="label">Combined</p><p class="value">A$11,899</p><p class="sub">January to 18 August 2026</p></div>';
+    html += '</div>';
+    html += '<p class="adspend-note">July paid ads were A$2,087, the Google and Facebook share of the A$3,717 all-channel Ad spend at the top of this tab.</p>';
+    html += '</article>';
     html += '</section>';
     return html;
   }
