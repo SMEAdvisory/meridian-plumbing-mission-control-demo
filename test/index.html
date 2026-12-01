@@ -2583,10 +2583,11 @@ tr.neg td.num { color: #8A2F2F; }
    so they match live without changing rem for the rest of the page. */
 .sidebar {
   --live-fs: clamp(0.92rem, 0.86rem + 0.22vw, 1.05rem);
+  --fs-sm: clamp(calc(0.76 * var(--live-fs)), calc(0.72 * var(--live-fs) + 0.16vw), calc(0.88 * var(--live-fs)));
   font-size: var(--live-fs);
 }
 .sidebar .brand-name {
-  font-size: clamp(calc(0.82 * var(--live-fs)), calc(0.8 * var(--live-fs) + 0.08vw), calc(0.9 * var(--live-fs)));
+  font-size: clamp(calc(0.95 * var(--live-fs)), calc(0.9 * var(--live-fs) + 0.2vw), calc(1.1 * var(--live-fs)));
 }
 .sidebar .nav-heading { font-size: calc(0.7 * var(--live-fs)); }
 .sidebar .dots,
@@ -2594,13 +2595,12 @@ tr.neg td.num { color: #8A2F2F; }
 .sidebar .sb-usage-label { font-size: calc(0.72 * var(--live-fs)); }
 .sidebar .sb-usage-reset { font-size: calc(0.68 * var(--live-fs)); }
 @media (min-width: 900px) {
+  .sidebar .brand-name { font-size: calc(0.95 * var(--live-fs)); }
+  .sidebar .brand-sub { font-size: calc(0.75 * var(--live-fs)); }
   .sidebar .sb-usage-label { font-size: calc(0.68 * var(--live-fs)); }
   .sidebar .sb-usage-reset { font-size: calc(0.64 * var(--live-fs)); }
 }
 @media (max-width: 899px) {
-  .sidebar {
-    --fs-sm: clamp(calc(0.76 * var(--live-fs)), calc(0.72 * var(--live-fs) + 0.16vw), calc(0.88 * var(--live-fs)));
-  }
   .sidebar .nav-btn.nav-sub,
   .sidebar .nav-btn.nav-sub.nav-sub-rt {
     font-size: calc(0.8 * var(--live-fs));
