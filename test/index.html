@@ -2530,6 +2530,82 @@ tr.neg td.num { color: #8A2F2F; }
 .ag-attn-choice.is-done:hover{background:#0C5F58;border-color:#0C5F58}
 
 .section.is-visible{padding-bottom:70vh}
+
+/* SIDEBAR-COMPACT-V54-CSS-START: desktop sidebar fits one screen, no scroll. CSS only; no item hidden, removed or reordered. */
+@media (min-width: 900px) {
+  :root {
+    --sbc-fixed: 270px;
+    --sbc-rows: 29;
+    --sbc-row: clamp(13px, calc((100vh - var(--sbc-fixed)) / var(--sbc-rows)), 30px);
+    --sbc-fs: clamp(11px, calc(var(--sbc-row) * 0.64), 13.5px);
+  }
+  .sidebar { padding: 10px 14px 6px; }
+  .brand { padding: 0 8px 6px; margin-bottom: 4px; }
+  .brand-sub { margin-top: 1px; }
+  .sidebar-live { margin-top: 4px; }
+  .nav { gap: 0; padding-bottom: 4px; }
+  .nav-group { gap: 0; }
+  .sidebar .nav-btn {
+    height: var(--sbc-row);
+    min-height: 0;
+    padding-top: 0;
+    padding-bottom: 0;
+    line-height: 1.15;
+    font-size: var(--sbc-fs);
+    white-space: nowrap;
+    overflow: hidden;
+    flex-shrink: 0;
+  }
+  .sidebar .nav-btn.nav-sub { font-size: max(11px, calc(var(--sbc-fs) * 0.95)); margin-top: 0; }
+  .sidebar .nav-bot-ic { width: min(18px, calc(var(--sbc-row) - 3px)); height: min(18px, calc(var(--sbc-row) - 3px)); }
+  .sidebar .nav-btn.nav-rt-top .nav-bot-ic,
+  .sidebar .nav-group[data-nav-group="ai-agents"] > .nav-btn .nav-bot-ic { width: min(21px, calc(var(--sbc-row) - 2px)); height: min(21px, calc(var(--sbc-row) - 2px)); }
+  .nav > .nav-btn[data-section="business-brain"] { margin-bottom: 2px; }
+  .nav-heading { margin: 2px 12px 3px; }
+  .nav-group[data-nav-group="ai-agents"] { margin-top: 4px; padding-top: 6px; }
+  .nav-divider { margin: 3px 12px 3px; }
+  .nav-heading.nav-subheading { margin: 3px 12px 3px; padding-top: 5px; }
+  .nav-divider + .nav-heading.nav-subheading { margin-top: 1px; }
+  .nav-sub-group { gap: 0; margin: 0 0 2px; }
+  .nav .sb-usage { margin: 3px 0 3px; padding: 3px 8px 4px; }
+  .sb-usage-label { font-size: 0.68rem; line-height: 1.2; }
+  .sb-usage-bar { height: 4px; margin: 3px 0 3px; }
+  .sb-usage-reset { font-size: 0.64rem; line-height: 1.2; }
+  .nav-foot { padding-top: 4px; box-shadow: 0 -4px 6px var(--navy); }
+}
+/* SIDEBAR-COMPACT-V54-CSS-END */
+
+/* Live root type, scoped to the sidebar. Page --fs and --fs-sm stay the v53 sizes.
+   Live sets html/body to --fs: clamp(0.92rem, 0.86rem + 0.22vw, 1.05rem), and the
+   rem inside that declaration uses the initial 16px. Descendant rem then uses that
+   computed root size. --live-fs repeats that root computation (rem against this
+   page's 16px html). Sidebar rem font-sizes are written as a multiple of --live-fs
+   so they match live without changing rem for the rest of the page. */
+.sidebar {
+  --live-fs: clamp(0.92rem, 0.86rem + 0.22vw, 1.05rem);
+  --fs-sm: clamp(calc(0.76 * var(--live-fs)), calc(0.72 * var(--live-fs) + 0.16vw), calc(0.88 * var(--live-fs)));
+  font-size: var(--live-fs);
+}
+.sidebar .brand-name {
+  font-size: clamp(calc(0.95 * var(--live-fs)), calc(0.9 * var(--live-fs) + 0.2vw), calc(1.1 * var(--live-fs)));
+}
+.sidebar .nav-heading { font-size: calc(0.7 * var(--live-fs)); }
+.sidebar .dots,
+.sidebar .nav-bot-ic { font-size: calc(0.62 * var(--live-fs)); }
+.sidebar .sb-usage-label { font-size: calc(0.72 * var(--live-fs)); }
+.sidebar .sb-usage-reset { font-size: calc(0.68 * var(--live-fs)); }
+@media (min-width: 900px) {
+  .sidebar .brand-name { font-size: calc(0.95 * var(--live-fs)); }
+  .sidebar .brand-sub { font-size: calc(0.75 * var(--live-fs)); }
+  .sidebar .sb-usage-label { font-size: calc(0.68 * var(--live-fs)); }
+  .sidebar .sb-usage-reset { font-size: calc(0.64 * var(--live-fs)); }
+}
+@media (max-width: 899px) {
+  .sidebar .nav-btn.nav-sub,
+  .sidebar .nav-btn.nav-sub.nav-sub-rt {
+    font-size: calc(0.8 * var(--live-fs));
+  }
+}
 </style>
 </head>
 <body>
@@ -2554,7 +2630,7 @@ tr.neg td.num { color: #8A2F2F; }
     </div>
   </div>
   <nav class="nav" id="nav" aria-label="Sections">
-    <button class="nav-btn" type="button" data-section="business-brain"><span class="dots dots-blue" aria-hidden="true"><i></i><i></i><i></i></span>My Business Brain</button><div class="nav-group" data-nav-group="dashboards"><div class="nav-heading">Dashboards</div><button class="nav-btn nav-rt-top" type="button" data-section="brain-outputs"><span class="nav-bot-ic nav-rt-ic" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="4.75" y="4.5" width="10.5" height="12.25" rx="1.6" stroke="currentColor" stroke-width="1.7"></rect><path d="M7.5 4.5V3.85c0-.72.55-1.3 1.25-1.3h2.5c.7 0 1.25.58 1.25 1.3V4.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"></path><path d="M7.4 9.15h5.2M7.4 12.15h5.2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"></path></svg></span>Morning Briefing</button><button class="nav-btn nav-rt-top" type="button" data-section="insight"><span class="nav-bot-ic nav-rt-ic" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="10" cy="10" r="7.25" stroke="currentColor" stroke-width="1.7"></circle><path d="M7.85 8.05c0-1.28 1.02-2.25 2.15-2.25 1.15 0 2.15.9 2.15 2.15 0 1-.55 1.55-1.3 2-.7.4-1 .75-1 1.45" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"></path><circle cx="10" cy="14.2" r="1.05" fill="currentColor"></circle></svg></span>Executive Insights</button><button class="nav-btn nav-rt-top" type="button" data-section="agents"><span class="nav-bot-ic nav-rt-ic" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="4.5" y="6.2" width="11" height="9.3" rx="2.2" stroke="currentColor" stroke-width="1.7"></rect><path d="M10 6.2V3.65" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"></path><circle cx="10" cy="3.15" r="0.95" fill="currentColor"></circle><circle cx="7.6" cy="10.35" r="1.05" fill="currentColor"></circle><circle cx="12.4" cy="10.35" r="1.05" fill="currentColor"></circle><path d="M8 13.15h4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"></path></svg></span>AI management</button><button class="nav-btn" type="button" data-section="marketing"><span class="dots" aria-hidden="true">•••</span>Marketing</button><button class="nav-btn" type="button" data-section="sales"><span class="dots" aria-hidden="true">•••</span>Sales</button><button class="nav-btn" type="button" data-section="delivery"><span class="dots" aria-hidden="true">•••</span>Delivery</button><button class="nav-btn" type="button" data-section="reputation"><span class="dots" aria-hidden="true">•••</span>Reputation</button><button class="nav-btn" type="button" data-section="finances"><span class="dots" aria-hidden="true">•••</span>Finances</button></div><div class="nav-group" data-nav-group="ai-agents"><div class="nav-heading">AI Agents</div><div class="nav-divider" aria-hidden="true"></div><button class="nav-btn nav-rt-top" type="button" data-section="office-floor"><span class="nav-bot-ic nav-rt-ic" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="4.5" y="6.2" width="11" height="9.3" rx="2.2" stroke="currentColor" stroke-width="1.7"></rect><path d="M10 6.2V3.65" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"></path><circle cx="10" cy="3.15" r="0.95" fill="currentColor"></circle><circle cx="7.6" cy="10.35" r="1.05" fill="currentColor"></circle><circle cx="12.4" cy="10.35" r="1.05" fill="currentColor"></circle><path d="M8 13.15h4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"></path></svg></span>All Agents</button><button class="nav-btn nav-rt-top" type="button" data-section="routines"><span class="nav-bot-ic nav-rt-ic" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="10" cy="10" r="7.25" stroke="currentColor" stroke-width="1.7"></circle><path d="M10 6.2V10l2.8 1.8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>Jobs and Routines</button><button type="button" class="sb-usage is-ok" id="sbUsage" data-section="agents" aria-label="Bot usage 41.2%. Resets Tue 25 Aug, 9:00am."><span class="sb-usage-label">Grok Bot usage <b>41.2%</b></span><span class="sb-usage-bar" aria-hidden="true"><i style="width:17.7%"></i></span><span class="sb-usage-reset">Resets Tue 25 Aug, 9:00am</span></button><div class="nav-heading nav-subheading">AI Business Agents</div><div id="agSubNav" class="nav-sub-group" aria-label="AI Business Agents"></div><div class="nav-heading nav-subheading">AI Personal Agents</div><div id="agPersonalSubNav" class="nav-sub-group" aria-label="AI Personal Agents"></div></div>
+    <button class="nav-btn" type="button" data-section="business-brain"><span class="dots dots-blue" aria-hidden="true"><i></i><i></i><i></i></span>My Business Brain</button><div class="nav-group" data-nav-group="dashboards"><div class="nav-heading">Dashboards</div><button class="nav-btn" type="button" data-section="brain-outputs"><span class="dots" aria-hidden="true">•••</span>Morning Briefing</button><button class="nav-btn" type="button" data-section="insight"><span class="dots" aria-hidden="true">•••</span>Executive Insight</button><button class="nav-btn" type="button" data-section="marketing"><span class="dots" aria-hidden="true">•••</span>Marketing</button><button class="nav-btn" type="button" data-section="sales"><span class="dots" aria-hidden="true">•••</span>Sales</button><button class="nav-btn" type="button" data-section="delivery"><span class="dots" aria-hidden="true">•••</span>Delivery</button><button class="nav-btn" type="button" data-section="reputation"><span class="dots" aria-hidden="true">•••</span>Reputation</button><button class="nav-btn" type="button" data-section="finances"><span class="dots" aria-hidden="true">•••</span>Finances</button></div><div class="nav-group" data-nav-group="ai-agents"><div class="nav-heading">AI Agents</div><div class="nav-divider" aria-hidden="true"></div><button class="nav-btn nav-rt-top" type="button" data-section="agents"><span class="nav-bot-ic nav-rt-ic" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="4.5" y="6.2" width="11" height="9.3" rx="2.2" stroke="currentColor" stroke-width="1.7"></rect><path d="M10 6.2V3.65" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"></path><circle cx="10" cy="3.15" r="0.95" fill="currentColor"></circle><circle cx="7.6" cy="10.35" r="1.05" fill="currentColor"></circle><circle cx="12.4" cy="10.35" r="1.05" fill="currentColor"></circle><path d="M8 13.15h4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"></path></svg></span>AI management</button><button class="nav-btn nav-rt-top" type="button" data-section="office-floor"><span class="nav-bot-ic nav-rt-ic" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="4.5" y="6.2" width="11" height="9.3" rx="2.2" stroke="currentColor" stroke-width="1.7"></rect><path d="M10 6.2V3.65" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"></path><circle cx="10" cy="3.15" r="0.95" fill="currentColor"></circle><circle cx="7.6" cy="10.35" r="1.05" fill="currentColor"></circle><circle cx="12.4" cy="10.35" r="1.05" fill="currentColor"></circle><path d="M8 13.15h4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"></path></svg></span>All Agents</button><button class="nav-btn nav-rt-top" type="button" data-section="routines"><span class="nav-bot-ic nav-rt-ic" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="10" cy="10" r="7.25" stroke="currentColor" stroke-width="1.7"></circle><path d="M10 6.2V10l2.8 1.8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>Jobs and Routines</button><button type="button" class="sb-usage is-ok" id="sbUsage" data-section="agents" aria-label="Bot usage 41.2%. Resets Tue 25 Aug, 9:00am."><span class="sb-usage-label">Grok Bot usage <b>41.2%</b></span><span class="sb-usage-bar" aria-hidden="true"><i style="width:17.7%"></i></span><span class="sb-usage-reset">Resets Tue 25 Aug, 9:00am</span></button><div class="nav-heading nav-subheading">AI Business Agents</div><div id="agSubNav" class="nav-sub-group" aria-label="AI Business Agents"></div><div class="nav-heading nav-subheading">AI Personal Agents</div><div id="agPersonalSubNav" class="nav-sub-group" aria-label="AI Personal Agents"></div></div>
   </nav>
   <nav class="nav-foot" aria-label="Connectors">
     <button class="nav-btn" type="button" data-section="connectors"><span class="dots dots-green" aria-hidden="true"><i></i><i></i><i></i></span>Connectors</button>
