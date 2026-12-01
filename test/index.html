@@ -2574,6 +2574,38 @@ tr.neg td.num { color: #8A2F2F; }
   .nav-foot { padding-top: 4px; box-shadow: 0 -4px 6px var(--navy); }
 }
 /* SIDEBAR-COMPACT-V54-CSS-END */
+
+/* Live root type, scoped to the sidebar. Page --fs and --fs-sm stay the v53 sizes.
+   Live sets html/body to --fs: clamp(0.92rem, 0.86rem + 0.22vw, 1.05rem), and the
+   rem inside that declaration uses the initial 16px. Descendant rem then uses that
+   computed root size. --live-fs repeats that root computation (rem against this
+   page's 16px html). Sidebar rem font-sizes are written as a multiple of --live-fs
+   so they match live without changing rem for the rest of the page. */
+.sidebar {
+  --live-fs: clamp(0.92rem, 0.86rem + 0.22vw, 1.05rem);
+  font-size: var(--live-fs);
+}
+.sidebar .brand-name {
+  font-size: clamp(calc(0.82 * var(--live-fs)), calc(0.8 * var(--live-fs) + 0.08vw), calc(0.9 * var(--live-fs)));
+}
+.sidebar .nav-heading { font-size: calc(0.7 * var(--live-fs)); }
+.sidebar .dots,
+.sidebar .nav-bot-ic { font-size: calc(0.62 * var(--live-fs)); }
+.sidebar .sb-usage-label { font-size: calc(0.72 * var(--live-fs)); }
+.sidebar .sb-usage-reset { font-size: calc(0.68 * var(--live-fs)); }
+@media (min-width: 900px) {
+  .sidebar .sb-usage-label { font-size: calc(0.68 * var(--live-fs)); }
+  .sidebar .sb-usage-reset { font-size: calc(0.64 * var(--live-fs)); }
+}
+@media (max-width: 899px) {
+  .sidebar {
+    --fs-sm: clamp(calc(0.76 * var(--live-fs)), calc(0.72 * var(--live-fs) + 0.16vw), calc(0.88 * var(--live-fs)));
+  }
+  .sidebar .nav-btn.nav-sub,
+  .sidebar .nav-btn.nav-sub.nav-sub-rt {
+    font-size: calc(0.8 * var(--live-fs));
+  }
+}
 </style>
 </head>
 <body>
