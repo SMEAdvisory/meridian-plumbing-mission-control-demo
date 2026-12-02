@@ -2631,10 +2631,13 @@ tr.neg td.num { color: #8A2F2F; }
 #business-plan .card-head .hint { min-width: 0; }
 #business-plan .callout { margin-bottom: 14px; }
 #business-plan .bp-table { width: 100%; min-width: 0; }
+#business-plan .bp-table th { letter-spacing: 0; }
 #business-plan .bp-table th,
-#business-plan .bp-table td { overflow-wrap: anywhere; }
+#business-plan .bp-table td { overflow-wrap: break-word; }
 #business-plan .bp-table td.num,
-#business-plan .bp-table th.num { overflow-wrap: normal; white-space: nowrap; }
+#business-plan .bp-table th.num { overflow-wrap: normal; }
+#business-plan .bp-table td.num { white-space: nowrap; }
+#business-plan .bp-table th.num { white-space: normal; }
 #business-plan .bp-total td { font-weight: 750; border-top: 2px solid #CBD5E1; }
 #business-plan .ei-barchart { height: 268px; }
 #business-plan .bp-mix {
@@ -7642,9 +7645,9 @@ tr.neg td.num { color: #8A2F2F; }
     html += '<div class="ei-sec" id="bp-services"><h2 class="ei-sec-head">Services and pricing</h2><article class="card">';
     html += "<p>One charge-out rate. The monthly goal card prices July as " + jobsJul + " jobs at " + JOB_HOURS + " hours and A$" + RATE + " an hour, which is " + money(julyHours * RATE) + " against July revenue of " + money(julyRev) + ". The three service lines below are the whole of that job log.</p>";
     html += table(["Service", "July jobs", "Share of jobs", "Price"], [
-      { cells: [esc(maintName), String(maintJobs), pct(maintJobs, jobsJul), "A$" + RATE + "/hr · " + money(VISIT) + " a visit"] },
-      { cells: [esc(backName), String(backJobs), pct(backJobs, jobsJul), "A$" + RATE + "/hr · " + money(VISIT) + " a visit"] },
-      { cells: [esc(gasName), String(gasJobs), pct(gasJobs, jobsJul), "A$" + RATE + "/hr · " + money(VISIT) + " a visit"] },
+      { cells: [esc(maintName), String(maintJobs), pct(maintJobs, jobsJul), "A$" + RATE + "/hr<br>" + money(VISIT) + " a visit"] },
+      { cells: [esc(backName), String(backJobs), pct(backJobs, jobsJul), "A$" + RATE + "/hr<br>" + money(VISIT) + " a visit"] },
+      { cells: [esc(gasName), String(gasJobs), pct(gasJobs, jobsJul), "A$" + RATE + "/hr<br>" + money(VISIT) + " a visit"] },
       { total: true, cells: ["July total", String(jobsJul), "100%", money(julyRev)] }
     ]);
     html += '<p class="chart-note">The SEO bot already ranks the site for emergency plumber, hot water repairs and backflow testing. July has no separate emergency or hot-water count, so those calls sit inside the three lines. Blended rate across the five vans is A$185 an hour. The plan does not change the rate. Lifetime value on the key-numbers row is ' + money(ltv) + ".</p>";
