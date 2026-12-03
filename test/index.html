@@ -2639,7 +2639,27 @@ tr.neg td.num { color: #8A2F2F; }
 #business-plan .bp-table td.num { white-space: nowrap; }
 #business-plan .bp-table th.num { white-space: normal; }
 #business-plan .bp-total td { font-weight: 750; border-top: 2px solid #CBD5E1; }
-#business-plan .ei-barchart { height: 268px; }
+#business-plan .bp-chart { width: 100%; min-width: 0; }
+#business-plan .bp-chart-legend { display: flex; align-items: center; gap: 8px; margin: 0 0 8px; font-size: 12px; font-weight: 650; color: #0F2742; }
+#business-plan .bp-swatch { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+#business-plan .bp-swatch.is-rev { background: linear-gradient(180deg, #C5E4F6 0%, #3D89C7 100%); }
+#business-plan .bp-swatch.is-rec { background: linear-gradient(180deg, #C9F3EA 0%, #1F9A8A 100%); }
+#business-plan .bp-chart-body { display: flex; align-items: stretch; gap: 4px; height: 248px; }
+#business-plan .bp-chart-axis { flex: 0 0 42px; display: flex; flex-direction: column; padding-top: 18px; padding-bottom: 22px; }
+#business-plan .bp-chart-axis-inner { position: relative; flex: 1 1 auto; min-height: 0; }
+#business-plan .bp-chart-axis-inner span { position: absolute; right: 2px; transform: translateY(50%); font-size: 10px; line-height: 1; color: #94A3B8; white-space: nowrap; }
+#business-plan .bp-chart-plot { position: relative; flex: 1 1 auto; min-width: 0; display: flex; align-items: stretch; gap: 3px; }
+#business-plan .bp-chart-grid { position: absolute; left: 0; right: 0; top: 18px; bottom: 22px; pointer-events: none; }
+#business-plan .bp-chart-grid i { position: absolute; left: 0; right: 0; border-top: 1px solid #E6EEF5; }
+#business-plan .bp-chart-col { position: relative; z-index: 1; flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; }
+#business-plan .bp-chart-val { flex: 0 0 18px; font-size: 10px; font-weight: 700; line-height: 18px; text-align: center; color: #1B4F8A; white-space: nowrap; overflow: hidden; }
+#business-plan .bp-chart-track { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; justify-content: flex-end; }
+#business-plan .bp-chart-bar { width: 70%; max-width: 34px; margin: 0 auto; min-height: 3px; border-radius: 8px 8px 3px 3px; box-shadow: 0 1px 2px rgba(27, 79, 138, 0.12); }
+#business-plan .bp-chart-bar.is-rev { background: linear-gradient(180deg, #D7EEF8 0%, #7EB6E0 42%, #3D89C7 100%); }
+#business-plan .bp-chart-bar.is-rec { background: linear-gradient(180deg, #D8F7F1 0%, #7ED9CB 40%, #1F9A8A 100%); }
+#business-plan .bp-chart-name { flex: 0 0 22px; font-size: 11px; font-weight: 650; line-height: 22px; text-align: center; color: #5B6773; }
+#business-plan .bp-mix-one { background: linear-gradient(180deg, #E4EEF6, #A9C6E0); border-radius: 4px 4px 0 0; }
+#business-plan .bp-mix-rec { background: linear-gradient(180deg, #D4F3EC, #2A9D8F); }
 #business-plan .bp-mix {
   display: flex;
   align-items: stretch;
@@ -2662,8 +2682,6 @@ tr.neg td.num { color: #8A2F2F; }
 }
 #business-plan .bp-mix-one,
 #business-plan .bp-mix-rec { display: block; width: 100%; min-height: 0; }
-#business-plan .bp-mix-one { background: #8FA3BF; border-radius: 3px 3px 0 0; }
-#business-plan .bp-mix-rec { background: #0F2742; }
 #business-plan .bp-mix-name {
   flex: 0 0 22px;
   font-size: 10px;
@@ -2676,11 +2694,13 @@ tr.neg td.num { color: #8A2F2F; }
 @media (max-width: 899px) {
   #business-plan .bp-table th,
   #business-plan .bp-table td { padding: 6px 4px; }
-  #business-plan .ei-barchart { height: 220px; }
-  #business-plan .bp-mix { height: 180px; }
-  #business-plan .ei-bc-vlab { font-size: 8px; letter-spacing: -0.04em; }
-  #business-plan .ei-bc-name,
+  #business-plan .bp-chart-body { height: 210px; }
+  #business-plan .bp-chart-axis { flex-basis: 28px; }
+  #business-plan .bp-chart-val { font-size: 8px; letter-spacing: -0.03em; }
+  #business-plan .bp-chart-name,
   #business-plan .bp-mix-name { font-size: 9px; }
+  #business-plan .bp-chart-axis-inner span { font-size: 8px; }
+  #business-plan .bp-mix { height: 180px; }
 }
 </style>
 </head>
@@ -7435,25 +7455,24 @@ tr.neg td.num { color: #8A2F2F; }
     var RATE = 242;
     var JOB_HOURS = 6;
     var VISIT = RATE * JOB_HOURS;
-    var MONTHLY_GOAL = 166667;
     var VANS = 5;
     var TECHS = 6;
     var STAFF = 8;
     var UTIL_NOW = 78;
     var ENQ_GOAL = 66;
     var MONTHS = [
-      ["Dec 2026", "Dec", 166667, 56600],
-      ["Jan 2027", "Jan", 166667, 58300],
-      ["Feb 2027", "Feb", 166667, 60000],
-      ["Mar 2027", "Mar", 166667, 61700],
-      ["Apr 2027", "Apr", 166667, 63400],
-      ["May 2027", "May", 166667, 65100],
-      ["Jun 2027", "Jun", 166667, 66800],
-      ["Jul 2027", "Jul", 166667, 68500],
-      ["Aug 2027", "Aug", 166667, 70200],
-      ["Sep 2027", "Sep", 166667, 71900],
-      ["Oct 2027", "Oct", 166667, 73600],
-      ["Nov 2027", "Nov", 166663, 75000]
+      ["Dec 2026", "Dec", 137000, 56600],
+      ["Jan 2027", "Jan", 143000, 58300],
+      ["Feb 2027", "Feb", 149000, 60000],
+      ["Mar 2027", "Mar", 155000, 61700],
+      ["Apr 2027", "Apr", 160000, 63400],
+      ["May 2027", "May", 165000, 65100],
+      ["Jun 2027", "Jun", 171000, 66800],
+      ["Jul 2027", "Jul", 176000, 68500],
+      ["Aug 2027", "Aug", 180000, 70200],
+      ["Sep 2027", "Sep", 183000, 71900],
+      ["Oct 2027", "Oct", 187000, 73600],
+      ["Nov 2027", "Nov", 194000, 75000]
     ];
     var COST_LINES = [
       ["Materials (cost of sales)", 97667],
@@ -7495,13 +7514,29 @@ tr.neg td.num { color: #8A2F2F; }
       html += "</tbody></table></div>";
       return html;
     }
-    function bars(aria, legend, color, rows, max) {
-      var html = '<div class="ei-barchart" role="img" aria-label="' + esc(aria) + '"><div class="ei-bc-legend"><span class="ei-bc-swatch" style="background:' + color + '"></span><span>' + esc(legend) + "</span></div><div class=\"ei-bc-plot\">";
-      rows.forEach(function (r) {
-        var h = Math.max(1, r.value / max * 100);
-        html += '<div class="ei-bc-month"><div class="ei-bc-vlab">' + esc(r.lab) + '</div><div class="ei-bc-bars"><span class="ei-bc-bar is-billed" style="height:' + h.toFixed(2) + "%;background:" + color + '" title="' + esc(r.title) + '"></span></div><div class="ei-bc-name">' + esc(r.short) + "</div></div>";
+    function bpChart(spec) {
+      var html = '<div class="bp-chart" role="img" aria-label="' + esc(spec.aria) + '">';
+      html += '<div class="bp-chart-legend"><i class="bp-swatch ' + spec.swatch + '"></i><span>' + esc(spec.legend) + "</span></div>";
+      html += '<div class="bp-chart-body"><div class="bp-chart-axis"><div class="bp-chart-axis-inner">';
+      spec.ticks.forEach(function (t) {
+        var bottom = spec.max ? (t.value / spec.max * 100) : 0;
+        var shift = t.value <= 0 ? "0" : (t.value >= spec.max ? "100%" : "50%");
+        html += '<span style="bottom:' + bottom.toFixed(1) + "%;transform:translateY(" + shift + ')">' + esc(t.label) + "</span>";
       });
-      html += "</div></div>";
+      html += '</div></div><div class="bp-chart-plot"><div class="bp-chart-grid" aria-hidden="true">';
+      spec.ticks.forEach(function (t) {
+        var bottom = spec.max ? (t.value / spec.max * 100) : 0;
+        html += '<i style="bottom:' + bottom.toFixed(1) + '%"></i>';
+      });
+      html += "</div>";
+      spec.rows.forEach(function (r) {
+        var gap = Math.max(0, spec.max - r.value);
+        html += '<div class="bp-chart-col"><div class="bp-chart-val">' + esc(r.lab) + '</div><div class="bp-chart-track">';
+        html += '<div style="flex:' + gap + ' 1 0"></div>';
+        html += '<div class="bp-chart-bar ' + spec.swatch + '" style="flex:' + Math.max(r.value, 1) + ' 1 0" title="' + esc(r.title) + '"></div>';
+        html += '</div><div class="bp-chart-name">' + esc(r.short) + "</div></div>";
+      });
+      html += "</div></div></div>";
       return html;
     }
 
@@ -7512,7 +7547,14 @@ tr.neg td.num { color: #8A2F2F; }
     var first = MONTHS[0];
     var costTotal = 0;
     COST_LINES.forEach(function (r) { costTotal += r[1]; });
-    var ebitdaPlan = MONTHLY_GOAL - costTotal;
+    var avgMonth = Math.round(revTotal / MONTHS.length);
+    var ebitdaPlan = avgMonth - costTotal;
+    var q1 = MONTHS[0][2] + MONTHS[1][2] + MONTHS[2][2];
+    var q2 = MONTHS[3][2] + MONTHS[4][2] + MONTHS[5][2];
+    var q3 = MONTHS[6][2] + MONTHS[7][2] + MONTHS[8][2];
+    var q4 = MONTHS[9][2] + MONTHS[10][2] + MONTHS[11][2];
+    var revMax = 0;
+    MONTHS.forEach(function (m) { if (m[2] > revMax) revMax = m[2]; });
 
     var julyRev = Number(gm.revenue) || 159766;
     var jobsJul = 110, onTimeJul = 67, onTimeFeb = 85, reworkJul = 20, marginJul = 43;
@@ -7535,9 +7577,12 @@ tr.neg td.num { color: #8A2F2F; }
     });
     var julyRec = jobsJul ? Math.round(julyRev * maintJobs / jobsJul) : 53739;
     var julyHours = jobsJul * JOB_HOURS;
-    var hoursGoal = Math.round(MONTHLY_GOAL / RATE);
+    var hoursAvg = Math.round(avgMonth / RATE);
+    var hoursLow = Math.round(first[2] / RATE);
+    var hoursPeak = Math.round(last[2] / RATE);
     var available = julyHours / (UTIL_NOW / 100);
-    var utilNeed = Math.round(hoursGoal / available * 100);
+    var utilAvg = Math.round(hoursAvg / available * 100);
+    var utilPeak = Math.round(hoursPeak / available * 100);
     var ratingJul = 6.1, ratingFeb = 8.1;
     (rep.months || []).forEach(function (m) {
       if (m.label === "Jul") ratingJul = Number(m.rating);
@@ -7579,7 +7624,7 @@ tr.neg td.num { color: #8A2F2F; }
     html += '<div class="bp-summary" id="bp-summary">';
     html += '<div class="callout"><div class="callout-title">Vision</div><p class="callout-body">Hold the A$2 million year already on Executive Insight, with jobs finished on time and more of each month covered by maintenance contracts. Sam Reid\'s plan for Meridian Plumbing. It does not add a depot, a sixth van, or a service the dashboard does not already show.</p></div>';
     html += '<div class="kpis kpi-caps">';
-    html += kpi("12-month revenue goal", money(revTotal), "A$166,667 a month, the Executive Insight goal. November is A$4 lower so the year lands on " + money(revTotal) + ".");
+    html += kpi("12-month revenue goal", money(revTotal), "From " + money(first[2]) + " in December to " + money(last[2]) + " in November. Average " + money(avgMonth) + " a month.");
     html += kpi("Recurring revenue goal", money(recTotal), money(last[3]) + " a month by " + esc(last[0]) + " (" + pct(last[3], last[2]) + " of that month). " + pct(recTotal, revTotal) + " of the year.");
     html += kpi("Monthly cash burn", money(burn), "Three-month average on Finances. Runway " + esc(runway) + " months on the reserve.");
     html += kpi("Cash reserve", money(reserve), esc(x.cash_at_bank_account || "Operating account") + (x.bs_as_at ? " · as at " + esc(x.bs_as_at) : "") + ". July cash flow " + money(julyFlow) + ".");
@@ -7601,10 +7646,21 @@ tr.neg td.num { color: #8A2F2F; }
     });
     revRows.push({ total: true, cells: ["12-month total", money(revTotal)] });
     html += '<div class="ei-sec" id="bp-revenue"><h2 class="ei-sec-head">12-month monthly revenue targets</h2><article class="card">';
-    html += "<p>The same monthly goal as Executive Insight, held flat. Eleven months are " + money(MONTHLY_GOAL) + ". " + esc(last[0]) + " is " + money(last[2]) + " so the twelve months add to " + money(revTotal) + ", the yearly goal, rather than " + money(12 * MONTHLY_GOAL) + " from rounding.</p>";
-    html += bars("Monthly revenue target, December 2026 to November 2027. Each month is about A$167,000. The year totals " + money(revTotal) + ".", "Revenue target", "#0F2742", revBars, MONTHLY_GOAL);
+    html += "<p>Demo targets for the plan year. December opens at " + money(first[2]) + ", the quiet summer month, near the low months already on the billing chart. The year then climbs, a little faster from June for winter hot-water and rain work, and peaks at " + money(last[2]) + " in November. Quarters are " + money(q1) + ", " + money(q2) + ", " + money(q3) + " and " + money(q4) + ". The twelve months add to " + money(revTotal) + ", the Executive Insight yearly goal.</p>";
+    html += bpChart({
+      aria: "Monthly revenue target, December 2026 to November 2027, rising from " + money(first[2]) + " to " + money(last[2]) + ". The year totals " + money(revTotal) + ".",
+      legend: "Revenue target",
+      swatch: "is-rev",
+      rows: revBars,
+      max: 200000,
+      ticks: [
+        { value: 0, label: "$0" },
+        { value: 100000, label: "$100k" },
+        { value: 200000, label: "$200k" }
+      ]
+    });
     html += table(["Month", "Revenue target"], revRows);
-    html += '<p class="chart-note">As at 18 August the 2026 year was A$115,404 behind plan (A$1.14M billed, plan to date A$1.26M). This plan does not raise the target to catch that up. Sales forecasts September at A$148,200, 89% of the monthly goal. The gap is work still to win, not a second target.</p>';
+    html += '<p class="chart-note">As at 18 August the 2026 year was A$115,404 behind plan (A$1.14M billed, plan to date A$1.26M). This ramp does not try to catch that up inside 2026. Sales forecasts September 2026 at A$148,200. This plan\'s September 2027 target is ' + money(MONTHS[9][2]) + ", a year further on.</p>";
     html += "</article></div>";
 
     var recRows = [];
@@ -7617,8 +7673,19 @@ tr.neg td.num { color: #8A2F2F; }
     recRows.push({ total: true, cells: ["12-month total", money(recTotal), pct(recTotal, revTotal), String(Math.round(recTotal / VISIT))] });
     html += '<div class="ei-sec" id="bp-recurring"><h2 class="ei-sec-head">Recurring revenue trajectory</h2><article class="card">';
     html += "<p>Maintenance contracts and service agreements. July was " + money(julyRec) + ", from " + maintJobs + " of " + jobsJul + " jobs at the same " + money(VISIT) + " visit (6 hours at A$" + RATE + "). December starts at " + money(first[3]) + ", about two visits a month above July, and finishes at " + money(last[3]) + ".</p>";
-    html += bars("Recurring revenue, December 2026 to November 2027, drawn on the scale of the A$166,667 monthly revenue goal.", "Recurring", "#0F2742", recBars, MONTHLY_GOAL);
-    html += '<p class="chart-note">Bar height is the recurring amount against the ' + money(MONTHLY_GOAL) + ' monthly revenue goal, so the bars stay in the lower half of the chart.</p>';
+    html += bpChart({
+      aria: "Recurring revenue, December 2026 to November 2027, rising from " + money(first[3]) + " to " + money(last[3]) + ".",
+      legend: "Recurring",
+      swatch: "is-rec",
+      rows: recBars,
+      max: 80000,
+      ticks: [
+        { value: 0, label: "$0" },
+        { value: 40000, label: "$40k" },
+        { value: 80000, label: "$80k" }
+      ]
+    });
+    html += '<p class="chart-note">Maintenance and service agreements only. The scale is the recurring amount, up to ' + money(last[3]) + " in November, not the full monthly revenue target.</p>";
     html += table(["Month", "Recurring", "Share", "Visits"], recRows);
     html += '<p class="chart-note">Visits are the recurring amount divided by ' + money(VISIT) + ', the July job value. They are not a second feed. Reputation shows 3 maintenance contracts churned in July, so the step-up assumes those are replaced as well as the net gain of about one visit a month.</p>';
     html += "</article></div>";
@@ -7632,9 +7699,9 @@ tr.neg td.num { color: #8A2F2F; }
     });
     mixRows.push({ total: true, cells: ["12-month total", money(recTotal), money(oneTotal), pct(recTotal, revTotal)] });
     html += '<div class="ei-sec" id="bp-mix"><h2 class="ei-sec-head">Revenue mix</h2><article class="card">';
-    html += "<p>Recurring maintenance against one-off jobs (gas fitting, backflow and the rest). The mix moves from " + pct(first[3], first[2]) + " recurring in " + esc(first[0]) + " to " + pct(last[3], last[2]) + " in " + esc(last[0]) + ". The monthly total stays on the revenue goal.</p>";
-    html += '<div class="ei-bc-legend"><span class="ei-bc-swatch" style="background:#0F2742"></span><span>Recurring</span><span class="ei-bc-swatch" style="background:#8FA3BF"></span><span>One-off jobs</span></div>';
-    html += '<div class="bp-mix" role="img" aria-label="Stacked monthly revenue, December 2026 to November 2027. Navy is recurring, grey-blue is one-off. Each column totals that month\'s revenue target.">' + mixCols + "</div>";
+    html += "<p>Recurring maintenance against one-off jobs (gas fitting, backflow and the rest). One-off is what is left after the maintenance ramp. Recurring is " + pct(first[3], first[2]) + " of " + esc(first[0]) + " and " + pct(last[3], last[2]) + " of " + esc(last[0]) + ".</p>";
+    html += '<div class="ei-bc-legend"><span class="ei-bc-swatch" style="background:#2A9D8F"></span><span>Recurring</span><span class="ei-bc-swatch" style="background:#A9C6E0"></span><span>One-off jobs</span></div>';
+    html += '<div class="bp-mix" role="img" aria-label="Stacked monthly revenue, December 2026 to November 2027. Teal is recurring, light blue is one-off. Each column totals that month\'s revenue target.">' + mixCols + "</div>";
     html += '<div class="kpis kpi-caps" style="margin-top:14px">';
     html += kpi("Recurring, plan year", money(recTotal), pct(recTotal, revTotal) + " of " + money(revTotal) + ".");
     html += kpi("One-off jobs, plan year", money(oneTotal), pct(oneTotal, revTotal) + " of " + money(revTotal) + ".");
@@ -7654,33 +7721,35 @@ tr.neg td.num { color: #8A2F2F; }
     html += "</article></div>";
 
     html += '<div class="ei-sec" id="bp-capacity"><h2 class="ei-sec-head">Capacity</h2><article class="card">';
-    html += "<p>Plumbers, vans and billable hours. The revenue goal needs " + commify(hoursGoal) + " billable hours a month (" + money(MONTHLY_GOAL) + " divided by A$" + RATE + "). July used " + commify(julyHours) + " hours. At " + UTIL_NOW + "% utilisation the five vans had about " + commify(Math.round(available)) + " hours available, so the goal is about " + utilNeed + "% of that. It fits without a sixth van.</p>";
+    html += "<p>Plumbers, vans and billable hours, at the A$" + RATE + " charge-out. An average month is " + commify(hoursAvg) + " hours (" + money(avgMonth) + " divided by A$" + RATE + "). December needs about " + commify(hoursLow) + " and November about " + commify(hoursPeak) + ". July used " + commify(julyHours) + " hours. At " + UTIL_NOW + "% utilisation the five vans had about " + commify(Math.round(available)) + " hours available, so the average month is about " + utilAvg + "% of that and November is about " + utilPeak + "%.</p>";
     html += table(["", "July 2026", "This plan"], [
       { cells: ["Vans", String(VANS), String(VANS)] },
       { cells: ["Technicians", String(TECHS), String(TECHS)] },
       { cells: ["Staff", String(STAFF), String(STAFF)] },
-      { cells: ["Billable hours", commify(julyHours), commify(hoursGoal) + " a month"] },
-      { cells: ["Utilisation", UTIL_NOW + "%", "about " + utilNeed + "%"] },
+      { cells: ["Billable hours", commify(julyHours) + " in July", commify(hoursLow) + " in December"] },
+      { cells: ["Billable hours, average month", "", commify(hoursAvg)] },
+      { cells: ["Billable hours, November", "", commify(hoursPeak)] },
+      { cells: ["Utilisation", UTIL_NOW + "%", "about " + utilAvg + "% average, " + utilPeak + "% in November"] },
       { cells: ["Charge-out", "A$" + RATE + "/hr", "A$" + RATE + "/hr"] },
-      { cells: ["Jobs at 6 hours", String(jobsJul) + " in July", String(Math.round(hoursGoal / JOB_HOURS)) + " a month"] }
-    ]);
-    html += '<p class="chart-note">Five vans are the Delivery utilisation line and the fleet GPS subscription. Six technicians are the job-management subscription. Eight staff are the People bot and the Microsoft 365 subscription. Hiring another plumber stays the open decision already on the board. It is the way to go past ' + commify(hoursGoal) + " hours, not the way this revenue goal is met.</p>";
+      { cells: ["Jobs at 6 hours", String(jobsJul) + " in July", String(Math.round(hoursAvg / JOB_HOURS)) + " in an average month"] }
+    ], 99);
+    html += '<p class="chart-note">Five vans are the Delivery utilisation line and the fleet GPS subscription. Six technicians are the job-management subscription. Eight staff are the People bot and the Microsoft 365 subscription. The average month fits on the five vans. November, at about ' + commify(hoursPeak) + " hours, is the tight month. Hiring another plumber stays the open decision already on the board, for that peak.</p>";
     html += "</article></div>";
 
     var costRows = COST_LINES.map(function (r) {
       return { cells: [esc(r[0]), money(r[1])] };
     });
     costRows.push({ total: true, cells: ["Total costs", money(costTotal)] });
-    costRows.push({ total: true, cells: ["EBITDA", money(ebitdaPlan) + " · " + pct(ebitdaPlan, MONTHLY_GOAL)] });
+    costRows.push({ total: true, cells: ["EBITDA", money(ebitdaPlan) + " · " + pct(ebitdaPlan, avgMonth)] });
     html += '<div class="ei-sec" id="bp-costs"><h2 class="ei-sec-head">Costs and monthly burn</h2><article class="card">';
-    html += "<p>A plan month at the Executive Insight targets: revenue " + money(MONTHLY_GOAL) + ", gross margin " + esc(gmT) + "%, EBITDA " + esc(ebT) + "%. Marketing is held at July's " + money(spend) + ". The other operating lines follow the 1–18 August expense mix, scaled into the room that those targets leave. Materials are the cost of sales implied by the " + esc(gmT) + "% gross-margin target.</p>";
-    html += table(["Line", "Plan month"], [{ cells: ["Revenue", money(MONTHLY_GOAL)] }].concat(costRows));
+    html += "<p>An average month, " + money(avgMonth) + ", which is " + money(revTotal) + " divided by 12. The months themselves run from " + money(first[2]) + " to " + money(last[2]) + ", and costs move with that revenue. Gross margin target " + esc(gmT) + "%, EBITDA target " + esc(ebT) + "%. Marketing is held at July's " + money(spend) + ". The other operating lines follow the 1–18 August expense mix, scaled into the room that those targets leave. Materials are the cost of sales implied by the " + esc(gmT) + "% gross-margin target.</p>";
+    html += table(["Line", "Average month"], [{ cells: ["Revenue", money(avgMonth)] }].concat(costRows));
     html += '<div class="kpis kpi-caps">';
     html += kpi("Average monthly burn", money(burn), "Cash burn on the Finances runway tile, not the cost total above.");
     html += kpi("July cash flow", money(julyFlow), "Bank movement. Accrual net that month was " + money(22048) + ".");
     html += kpi("July costs", money(137719), "Xero profit and loss, on revenue of " + money(julyRev) + ".");
     html += "</div>";
-    html += '<p class="chart-note">If July\'s ' + esc(ebNow) + "% EBITDA margin simply carried forward, a " + money(MONTHLY_GOAL) + " month would net about " + money(Math.round(MONTHLY_GOAL * Number(ebNow) / 100)) + " rather than " + money(ebitdaPlan) + ". Subscriptions on the Finances page are A$1,473.92 a month and sit inside software and overheads, not on top of this table. Cash burn is the next section: the books can show a profit while the bank account falls.</p>";
+    html += '<p class="chart-note">If July\'s ' + esc(ebNow) + "% EBITDA margin simply carried forward, an average month of " + money(avgMonth) + " would net about " + money(Math.round(avgMonth * Number(ebNow) / 100)) + " rather than " + money(ebitdaPlan) + ". Subscriptions on the Finances page are A$1,473.92 a month and sit inside software and overheads, not on top of this table. Cash burn is the next section: the books can show a profit while the bank account falls.</p>";
     html += "</article></div>";
 
     html += '<div class="ei-sec" id="bp-cash"><h2 class="ei-sec-head">Cash reserve and runway</h2><article class="card">';
@@ -7729,10 +7798,10 @@ tr.neg td.num { color: #8A2F2F; }
 
     html += '<div class="ei-sec" id="bp-assumptions"><h2 class="ei-sec-head">Key assumptions</h2><article class="card">';
     html += table(["Assumption", "Where it comes from"], [
-      { cells: ["The year is " + money(revTotal) + " and a normal month is " + money(MONTHLY_GOAL) + ", ex-GST.", "Executive Insight goal card. The feed also carries an older monthly target of " + money(gm.target || 150405) + ", which this plan does not use."] },
+      { cells: ["The year is " + money(revTotal) + ", ex-GST. It runs from " + money(first[2]) + " in December to " + money(last[2]) + " in November, averaging " + money(avgMonth) + ".", "The yearly goal on the Executive Insight card. The months are not held flat. The feed also carries an older monthly target of " + money(gm.target || 150405) + ", which this plan does not use."] },
       { cells: ["Charge-out stays A$" + RATE + " an hour and a planned job stays " + JOB_HOURS + " hours.", "The monthly goal card. " + jobsJul + " jobs at that rate come to " + money(julyHours * RATE) + ", against July revenue of " + money(julyRev) + "."] },
       { cells: ["Recurring means maintenance contracts, not the whole of monthly revenue.", "July job mix: " + maintJobs + " of " + jobsJul + " jobs, " + money(julyRec) + ". The feed has no separate retainer balance."] },
-      { cells: [VANS + " vans, " + TECHS + " technicians and " + STAFF + " staff stay. No sixth van is inside the revenue goal.", "Delivery, the fleet GPS subscription, the job-management subscription, the People bot and Microsoft 365."] },
+      { cells: [VANS + " vans, " + TECHS + " technicians and " + STAFF + " staff stay. The average month fits on five vans. November is the month that presses capacity.", "Delivery, the fleet GPS subscription, the job-management subscription, the People bot and Microsoft 365."] },
       { cells: ["Gross margin " + esc(gmT) + "%, EBITDA " + esc(ebT) + "% and debtor days " + esc(debtorT) + " are the targets to run the year at.", "Executive Insight and the July goal commentary. July itself was " + esc(gmNow) + "%, " + esc(ebNow) + "% and " + esc(debtor) + " days."] },
       { cells: ["Marketing spend stays at " + money(spend) + " a month. The enquiry goal is " + ENQ_GOAL + " at under A$60.", "July Marketing spend, and the marketing bot goal."] },
       { cells: ["On-time 85%, rework under 8% and a rating above 7.5 are the operating goals.", "Delivery chart target, the delivery bot, and the reputation bot."] },
@@ -7748,7 +7817,7 @@ tr.neg td.num { color: #8A2F2F; }
       { cells: ["Collections", "Debtor days " + esc(debtor) + ", " + money(overdue) + " overdue across " + overdueN + " invoices. July cash flow " + money(julyFlow) + ".", "The finance bot's chase list. At the July outflow, runway would be about " + runwayJuly + " months rather than " + esc(runway) + "."] },
       { cells: ["Cost of a new customer", "CAC " + money(cac) + ", up from " + money(cacPrev) + ". Churn " + esc(churn) + "%.", "Hold marketing spend. Put follow-up time into referrals and email, the cheaper qualified leads in the July channel table."] },
       { cells: ["Reputation", "Rating " + ratingJul + " out of 10, from " + ratingFeb + " in February. 3 maintenance contracts churned in July.", "On-time recovery, and replies to reviews. The response rate on the Reputation page is already 83%."] },
-      { cells: ["Capacity", commify(hoursGoal) + " hours is about " + utilNeed + "% of the hours the five vans had available in July.", "The goal fits. Hiring another plumber stays open for a month that needs more than " + commify(hoursGoal) + " hours. Open quotes of " + money(openValue) + " are not booked as if they all land at once."] }
+      { cells: ["Capacity", "An average month is " + commify(hoursAvg) + " hours, about " + utilAvg + "% of July's available hours. November is about " + commify(hoursPeak) + " hours, about " + utilPeak + "%.", "The average fits on five vans. Hiring another plumber stays open for the November peak. Open quotes of " + money(openValue) + " are not booked as if they all land at once."] }
     ], 99);
     html += "</article></div>";
 
