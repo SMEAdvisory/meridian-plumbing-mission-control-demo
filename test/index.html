@@ -2004,6 +2004,47 @@ tr.neg td.num { color: #8A2F2F; }
 
 .bb-note { margin: 12px 0 0; font-size: var(--fs-sm); color: var(--muted); }
 
+/* Conversations in the Brain — demo counts, light cards on the brain page */
+.bb-conv { margin-top: 22px; }
+.bb-demo {
+  display: inline-block;
+  margin: 0 0 8px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: #fff;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 650;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.bb-conv-card { margin-bottom: 14px; }
+.bb-conv-line { display: flex; align-items: flex-start; gap: 12px; }
+.bb-conv-line .bb-dot { margin-top: 6px; }
+.bb-conv-main { min-width: 0; flex: 1 1 auto; }
+.bb-conv-title { margin: 0; font-weight: 750; font-size: var(--fs-h2); color: var(--navy); }
+.bb-conv-sub, .bb-conv-meta { margin: 4px 0 0; color: var(--muted); font-size: var(--fs-sm); line-height: 1.4; }
+.bb-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.92em; color: var(--navy); }
+.bb-conv-figs { margin-left: auto; display: flex; flex-wrap: wrap; gap: 8px 18px; justify-content: flex-end; }
+.bb-conv-figs div { text-align: right; }
+.bb-conv-figs b { display: block; font-size: var(--fs-kpi); font-weight: 750; letter-spacing: -0.03em; color: var(--navy); line-height: 1.1; }
+.bb-conv-figs span { display: block; margin-top: 2px; font-size: 11px; color: var(--muted); }
+.bb-conv-list { margin: 14px 0 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+.bb-conv-item { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--line); font-size: var(--fs-sm); }
+.bb-conv-item .nm { color: var(--text); font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; min-width: 0; overflow-wrap: anywhere; }
+.bb-conv-item .n { font-weight: 750; color: var(--navy); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.bb-bot-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(168px, 1fr)); gap: 8px; margin-top: 12px; }
+.bb-bot-chip { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; min-width: 0; border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; background: #F7FAFC; }
+.bb-bot-chip .nm { font-weight: 650; color: var(--text); min-width: 0; }
+.bb-bot-chip .n { font-weight: 750; color: var(--navy); font-variant-numeric: tabular-nums; white-space: nowrap; }
+@media (max-width: 700px) {
+  .bb-conv-line { flex-wrap: wrap; }
+  .bb-conv-figs { margin-left: 0; width: 100%; justify-content: flex-start; }
+  .bb-conv-figs div { text-align: left; }
+  .bb-bot-grid { grid-template-columns: 1fr 1fr; }
+}
+
 @media (max-width: 1100px) {
   .bb-map { grid-template-columns: 1fr 1fr; }
   .bb-lines { display: none; }
@@ -5751,6 +5792,113 @@ tr.neg td.num { color: #8A2F2F; }
       + "</button>";
   }
 
+  var BB_CHANNELS = [
+    ["#general", 28],
+    ["#jobs-dispatch", 41],
+    ["#quotes", 22],
+    ["#invoices", 18],
+    ["#customer-feedback", 11],
+    ["#safety", 9],
+    ["#suppliers", 14],
+    ["#apprentices", 8],
+    ["#marketing", 7],
+    ["#leadership", 6],
+    ["#brain-outputs", 10],
+    ["#random", 5]
+  ];
+  var BB_BOTS = [
+    ["Marketing", 860],
+    ["Sales", 980],
+    ["Delivery", 1510],
+    ["Reputation", 640],
+    ["Finance", 790],
+    ["Strategy", 580],
+    ["Research", 360],
+    ["Builder", 720],
+    ["SEO", 410],
+    ["People", 390],
+    ["Health", 280],
+    ["Budget", 240],
+    ["Travel", 190],
+    ["Shopping", 150],
+    ["Assistant", 520],
+    ["Business Plan", 436],
+    ["ChiefBot", 2240],
+    ["Group Chat", 1920]
+  ];
+
+  function ensureConversationGroups(brain) {
+    var groups = brain.groups || (brain.groups = []);
+    function has(id) {
+      var i;
+      for (i = 0; i < groups.length; i++) if (groups[i] && groups[i].id === id) return true;
+      return false;
+    }
+    if (!has("bot-conversations")) {
+      groups.push({
+        id: "bot-conversations",
+        label: "Bot conversations",
+        tables: [
+          { name: "bot_conversations", count: 175 },
+          { name: "bot_messages", count: 13216 }
+        ]
+      });
+    }
+    if (!has("slack-messages")) {
+      groups.push({
+        id: "slack-messages",
+        label: "Slack messages",
+        tables: [
+          { name: "slack_messages", count: 179 }
+        ]
+      });
+    }
+  }
+
+  function convKpi(label, value, sub) {
+    return '<article class="card kpi"><p class="label">' + e(label) + '</p><p class="value">' + e(value) + '</p><p class="sub">' + e(sub) + "</p></article>";
+  }
+
+  function conversationsSection() {
+    var channelSum = 0, botSum = 0, i;
+    for (i = 0; i < BB_CHANNELS.length; i++) channelSum += BB_CHANNELS[i][1];
+    for (i = 0; i < BB_BOTS.length; i++) botSum += BB_BOTS[i][1];
+    var h = '<div class="ei-sec bb-conv" id="bb-conversations">';
+    h += '<h2 class="ei-sec-head">Conversations in the Brain</h2>';
+    h += '<p class="bb-demo">Demo data</p>';
+    h += '<p class="desc">Sample conversation counts for Meridian Plumbing. Not a live Slack workspace and not a live bot archive.</p>';
+    h += '<div class="kpis kpi-caps">';
+    h += convKpi("Bots", String(BB_BOTS.length), "Demo team in the Brain");
+    h += convKpi("Conversations", fmtCount(175), "bot_conversations");
+    h += convKpi("Messages", fmtCount(botSum), "bot_messages");
+    h += "</div>";
+    h += '<article class="card bb-conv-card"><div class="bb-conv-line">' + healthDot("ok");
+    h += '<div class="bb-conv-main"><h3 class="bb-conv-title">Bot conversations</h3>';
+    h += '<p class="bb-conv-sub">Tables <span class="bb-mono">bot_conversations</span> and <span class="bb-mono">bot_messages</span></p>';
+    h += '<p class="bb-conv-meta">3 Nov 2026 to 4 Dec 2026 · last captured 12:39pm today</p></div>';
+    h += '<div class="bb-conv-figs"><div><b>' + fmtCount(175) + '</b><span>conversations</span></div><div><b>' + fmtCount(botSum) + '</b><span>messages</span></div></div>';
+    h += "</div></article>";
+    h += '<article class="card bb-conv-card"><div class="bb-conv-line">' + healthDot("ok");
+    h += '<div class="bb-conv-main"><h3 class="bb-conv-title">Slack messages</h3>';
+    h += '<p class="bb-conv-sub">Table <span class="bb-mono">slack_messages</span> · ' + BB_CHANNELS.length + " channels</p>";
+    h += '<p class="bb-conv-meta">4 Mar 2026 to 4 Dec 2026 · last captured 12:39pm</p></div>';
+    h += '<div class="bb-conv-figs"><div><b>' + fmtCount(channelSum) + '</b><span>messages</span></div><div><b>' + BB_CHANNELS.length + '</b><span>channels</span></div></div>';
+    h += '</div><ul class="bb-conv-list">';
+    BB_CHANNELS.forEach(function (row) {
+      h += '<li class="bb-conv-item"><span class="nm">' + e(row[0]) + '</span><span class="n">' + fmtCount(row[1]) + "</span></li>";
+    });
+    h += '<li class="bb-conv-item"><span class="nm">All channels</span><span class="n">' + fmtCount(channelSum) + "</span></li>";
+    h += "</ul></article>";
+    h += '<article class="card bb-conv-card"><h3 class="bb-conv-title">Bots</h3>';
+    h += '<p class="bb-conv-meta">Dummy message counts across ' + BB_BOTS.length + " bots. They add up to " + fmtCount(botSum) + ".</p>";
+    h += '<div class="bb-bot-grid">';
+    BB_BOTS.forEach(function (row) {
+      h += '<div class="bb-bot-chip"><span class="nm">' + e(row[0]) + '</span><span class="n">' + fmtCount(row[1]) + "</span></div>";
+    });
+    h += "</div></article></div>";
+    return h;
+  }
+
   function hubHtml(brain) {
     var h = '<button type="button" class="bb-hub" data-bb="brain" data-bb-id="brain" aria-label="Business Brain, Supabase">'
       + '<div class="bb-node-top" style="margin-bottom:6px">'
@@ -5792,6 +5940,7 @@ tr.neg td.num { color: #8A2F2F; }
     if (!brain || !brain.scenarios) {
       return "<p>The Business Brain map is not available yet.</p>";
     }
+    ensureConversationGroups(brain);
     var h = '<p class="desc">How information flows into your Business Brain, and who reads it afterwards. Sources on the left, Make automations in the middle, the Brain itself, then Mission Control and the bots that use it.</p>';
     h += '<p class="ag-snap">Counts taken ' + e(brain.counts_label || (snap && snap.captured_label) || "") + ". Make statuses checked read-only. Click any part for details.</p>";
     h += '<div class="bb-legend">'
@@ -5817,6 +5966,7 @@ tr.neg td.num { color: #8A2F2F; }
     h += '<aside class="bb-panel" id="bbPanel" hidden></aside>';
     h += "</div>";
     (brain.notes || []).forEach(function (n) { h += '<p class="bb-note">' + e(n) + "</p>"; });
+    h += conversationsSection();
     return h;
   }
 
